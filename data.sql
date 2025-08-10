@@ -88,3 +88,88 @@ INSERT INTO book_authors(book_id, author_id) VALUES
   (5, 5);
 
 COMMIT;
+
+
+
+
+1
+--select first_name,surname from authors;
+
+2-
+--select * from authors order by surname Limit 3;
+
+3-
+--select id, first_name, surname, location from authors
+--where location is not null;
+
+4-
+--select id, first_name, surname, location
+--from authors
+--where location <> 'Nazareth' or location is null;
+
+5-
+--select id, first_name, surname, location
+--from authors
+--where surname ILike '%Wistle%';
+
+6-
+--select name 
+--from publishers 
+--where id = (
+  --  select publisher_id 
+  --  from books 
+    --where name = 'Python Made Easy'
+--);
+
+7-
+--select books.name, publishers.name 
+--from books 
+---inner join publishers on books.publisher_id = publishers.id 
+--where publishers.name = 'No Starch Press';
+
+8-
+--select authors.first_name, authors.surname, books.name
+--from authors
+---inner join book_authors on authors.id = book_authors.author_id
+---inner join books on books.id = book_authors.book_id;
+
+9-
+-- select books.name
+--from authors
+--inner join book_authors ON authors.id = book_authors.author_id
+--inner join books ON books.id = book_authors.book_id where authors.first_name='Ted' and authors.surname='Burns';
+
+
+
+--10
+--  select authors.first_name,authors.surname from authors inner join book_authors on authors.id=book_authors.author_id inner join books on books.id=book_authors.book_id group by authors.first_name,authors.surname having count(books.id)>=3
+--order by count(books.id);
+
+
+--11-
+--select publishers.name,count(books.id) as count from
+--publishers inner join books on publishers.id=books.publisher_id
+---group by publishers.name order by count desc;
+
+
+--12
+--select books.name,count(authors.id) from books inner
+--join book_authors on books.id=book_authors.book_id inner join au
+--thors on authors.id=book_authors.author_id where release_date>'1
+---1-1996' group by books.name order by count desc;
+
+
+13-What's the highest number of authors per book? The lowest?
+--select books.name,count(authors.id) from books inner join book_authors on books.id=book_authors.book_id inner join authors on authors.id=book_authors.author_id where release_date>'1-1-1996' group by books.name  order by count desc Limit 1;
+
+
+select books.name,count(authors.id) from books inner join book_authors on books.id=book_authors.book_id inner join authors on authors.id=book_authors.author_id where release_date>'1-1-1996' group by books.name  order by count asc Limit 1;
+
+14-Who wrote the most books? How many did they write?
+-- select concat(authors.first_name,authors.surname) as fullname,count(books.id) as count from books inner join book_authors on books.id=book_authors.book_id inner join authors on authors.id=book_authors.author_id group by fullname order by count desc Limit 1;
+
+
+--hard
+alter table book_authors
+  add  constraint book_authors_book_id_author_id_key  unique (book_id, author_id);
+
